@@ -6,15 +6,12 @@
 import 'dart:async';
 import 'dart:convert';
 import '../../flutter_openim_sdk.dart';
-import '../models_ext/v2_tim_models.dart';
-import '../models_ext/v2_tim_callbacks.dart';
-// 注意：这些导入在编译时会被添加
-// import 'v2_tim_message_manager.dart';
-// import 'v2_tim_group_manager.dart';
-// import 'v2_tim_conversation_manager.dart';
-// import 'v2_tim_friendship_manager.dart';
-// import 'v2_tim_offline_push_manager.dart';
-// import 'v2_tim_signaling_manager.dart';
+import 'v2_tim_message_manager.dart';
+import 'v2_tim_group_manager.dart';
+import 'v2_tim_conversation_manager.dart';
+import 'v2_tim_friendship_manager.dart';
+import 'v2_tim_offline_push_manager.dart';
+import 'v2_tim_signaling_manager.dart';
 import 'openim_api_wrapper.dart';
 
 /// V2TIMManager - 主管理器

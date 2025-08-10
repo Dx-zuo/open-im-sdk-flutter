@@ -227,6 +227,9 @@ class HistoryMessageGetTypeEnum {
   static const int V2TIM_GET_CLOUD_NEWER_MSG = 4;
 }
 
+/// 历史消息获取类型别名（兼容不同的命名）
+typedef HistoryMsgGetTypeEnum = HistoryMessageGetTypeEnum;
+
 /// 群 @ 类型
 class GroupAtTypeEnum {
   static const int V2TIM_AT_ME = 1;

@@ -4,10 +4,6 @@
 /// 通过回调适配，实现异步API兼容
 
 import 'dart:async';
-import '../models/message.dart';
-import '../models/group_info.dart';
-import '../models/user_info.dart';
-import '../models/conversation_info.dart';
 import '../../flutter_openim_sdk.dart';
 import 'v2_tim_models.dart';
 
