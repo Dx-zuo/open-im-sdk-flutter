@@ -4,4 +4,7 @@ class GroupStatus {
   static const baned = 1;
   static const dismissed = 2;
   static const muted = 3;
+
+  // TODO: 处理编译报错
+  static const ok = 4;
 }

@@ -39,3 +39,7 @@ export 'src/models/set_group_member_info.dart';
 export 'src/models/update_req.dart';
 export 'src/openim.dart';
 export 'src/utils.dart';
+
+// V2Tim 兼容层导出
+export 'src/models_ext/models_ext.dart';
+export 'src/manager_ext/manager_ext.dart';
