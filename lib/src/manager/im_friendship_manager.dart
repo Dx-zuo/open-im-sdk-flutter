@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_openim_sdk/flutter_openim_sdk.dart';
 
 class FriendshipManager {
-  MethodChannel _channel;
+  final MethodChannel _channel;
   late OnFriendshipListener listener;
 
   FriendshipManager(this._channel);
@@ -50,35 +50,27 @@ class FriendshipManager {
 
   /// Get Friend Requests Sent to Me
   Future<List<FriendApplicationInfo>> getFriendApplicationListAsRecipient(
-      {GetFriendApplicationListAsRecipientReq? req, String? operationID}) {
-    if (req != null && req.offset > 0) {
-      assert(req.count > 0, 'count must be greater than 0');
-    }
-    return _channel
-        .invokeMethod(
-            'getFriendApplicationListAsRecipient',
-            _buildParam({
-              'req': req?.toJson() ?? {},
-              "operationID": Utils.checkOperationID(operationID),
-            }))
-        .then((value) => Utils.toList(value, (v) => FriendApplicationInfo.fromJson(v)));
-  }
+          {String? operationID}) =>
+      _channel
+          .invokeMethod(
+              'getFriendApplicationListAsRecipient',
+              _buildParam({
+                "operationID": Utils.checkOperationID(operationID),
+              }))
+          .then((value) =>
+              Utils.toList(value, (v) => FriendApplicationInfo.fromJson(v)));
 
   /// Get Friend Requests Sent by Me
   Future<List<FriendApplicationInfo>> getFriendApplicationListAsApplicant(
-      {GetFriendApplicationListAsApplicantReq? req, String? operationID}) {
-    if (req != null && req.offset > 0) {
-      assert(req.count > 0, 'count must be greater than 0');
-    }
-    return _channel
-        .invokeMethod(
-            'getFriendApplicationListAsApplicant',
-            _buildParam({
-              'req': req?.toJson() ?? {},
-              "operationID": Utils.checkOperationID(operationID),
-            }))
-        .then((value) => Utils.toList(value, (v) => FriendApplicationInfo.fromJson(v)));
-  }
+          {String? operationID}) =>
+      _channel
+          .invokeMethod(
+              'getFriendApplicationListAsApplicant',
+              _buildParam({
+                "operationID": Utils.checkOperationID(operationID),
+              }))
+          .then((value) =>
+              Utils.toList(value, (v) => FriendApplicationInfo.fromJson(v)));
 
   /// Get Friend List, including friends who have been put into the blacklist
   Future<List<FriendInfo>> getFriendList({
@@ -201,7 +193,8 @@ class FriendshipManager {
                 'userIDList': userIDList,
                 "operationID": Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (v) => FriendshipInfo.fromJson(v)));
+          .then((value) =>
+              Utils.toList(value, (v) => FriendshipInfo.fromJson(v)));
 
   /// Delete Friend
   /// [userID] User ID
@@ -272,7 +265,8 @@ class FriendshipManager {
                 },
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => SearchFriendsInfo.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => SearchFriendsInfo.fromJson(map)));
 
   @Deprecated('Use [updateFriends] instead')
   Future setFriendsEx(

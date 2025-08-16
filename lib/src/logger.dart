@@ -1,9 +1,9 @@
 import 'dart:developer';
 
-/// print full log
+/// IMLog.debug full log
 class Logger {
   // Sample of abstract logging function
-  static void print(String text) {
+  static void debug(String text) {
     log('** $text', name: 'flutter_openim_sdk');
   }
 }

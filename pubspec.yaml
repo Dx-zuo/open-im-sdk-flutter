@@ -1,6 +1,6 @@
 name: flutter_openim_sdk
 description: An instant messaging plug-in that supports Android and IOS. And the server is also all open source.
-version: 3.8.3+hotfix.7
+version: 3.8.3+hotfix.3.1
 homepage: https://www.openim.io
 repository: https://github.com/openimsdk/open-im-sdk-flutter
 
@@ -11,6 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  hive_flutter: ^1.1.0
+  json_serializable: ^6.10.0
+  package_info_plus: ^8.3.0
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:
@@ -32,7 +36,10 @@ flutter:
         pluginClass: FlutterOpenimSdkPlugin
       ios:
         pluginClass: FlutterOpenimSdkPlugin
-
+        sharedDarwinSource: true
+      macos:
+        pluginClass: FlutterOpenimSdkPlugin
+        sharedDarwinSource: true
   # To add assets to your plugin package, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

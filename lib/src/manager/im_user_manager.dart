@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_openim_sdk/flutter_openim_sdk.dart';
 
 class UserManager {
-  MethodChannel _channel;
+  final MethodChannel _channel;
   late OnUserListener listener;
 
   UserManager(this._channel);
@@ -26,7 +26,8 @@ class UserManager {
                 'userIDList': userIDList,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (v) => PublicUserInfo.fromJson(v)));
+          .then((value) =>
+              Utils.toList(value, (v) => PublicUserInfo.fromJson(v)));
 
   /// Get information of the currently logged-in user
   Future<UserInfo> getSelfUserInfo({
@@ -73,7 +74,8 @@ class UserManager {
               'userIDs': userIDs,
               'operationID': Utils.checkOperationID(operationID),
             }))
-        .then((value) => Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
+        .then((value) =>
+            Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
   }
 
   Future unsubscribeUsersStatus(
@@ -97,7 +99,8 @@ class UserManager {
             _buildParam({
               'operationID': Utils.checkOperationID(operationID),
             }))
-        .then((value) => Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
+        .then((value) =>
+            Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
   }
 
   Future<List<UserStatusInfo>> getUserStatus(
@@ -111,7 +114,8 @@ class UserManager {
               'userIDs': userIDs,
               'operationID': Utils.checkOperationID(operationID),
             }))
-        .then((value) => Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
+        .then((value) =>
+            Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
   }
 
   @Deprecated('Use [getUsersInfo] instead')
@@ -122,8 +126,8 @@ class UserManager {
     return getUsersInfo(userIDList: userIDs, operationID: operationID);
   }
 
-/// Global Do Not Disturb
-/// [status] 0: Normal; 1: Do not accept messages; 2: Accept online messages but not offline messages;
+  /// Global Do Not Disturb
+  /// [status] 0: Normal; 1: Do not accept messages; 2: Accept online messages but not offline messages;
   @Deprecated('use [setSelfInfo] instead')
   Future<dynamic> setGlobalRecvMessageOpt({
     required int status,

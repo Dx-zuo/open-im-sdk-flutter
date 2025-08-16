@@ -87,7 +87,8 @@ class ConversationInfo {
     this.msgDestructTime,
   });
 
-  ConversationInfo.fromJson(Map<String, dynamic> json) : conversationID = json['conversationID'] {
+  ConversationInfo.fromJson(Map<String, dynamic> json)
+      : conversationID = json['conversationID'] {
     conversationType = json['conversationType'];
     userID = json['userID'];
     groupID = json['groupID'];
@@ -117,27 +118,27 @@ class ConversationInfo {
 
   // Method to convert the ConversationInfo object to a JSON map
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['conversationID'] = this.conversationID;
-    data['conversationType'] = this.conversationType;
-    data['userID'] = this.userID;
-    data['groupID'] = this.groupID;
-    data['showName'] = this.showName;
-    data['faceURL'] = this.faceURL;
-    data['recvMsgOpt'] = this.recvMsgOpt;
-    data['unreadCount'] = this.unreadCount;
-    data['latestMsg'] = this.latestMsg?.toJson();
-    data['latestMsgSendTime'] = this.latestMsgSendTime;
-    data['draftText'] = this.draftText;
-    data['draftTextTime'] = this.draftTextTime;
-    data['isPinned'] = this.isPinned;
-    data['isPrivateChat'] = this.isPrivateChat;
-    data['burnDuration'] = this.burnDuration;
-    data['isNotInGroup'] = this.isNotInGroup;
-    data['groupAtType'] = this.groupAtType;
-    data['ex'] = this.ex;
-    data['isMsgDestruct'] = this.isMsgDestruct;
-    data['msgDestructTime'] = this.msgDestructTime;
+    final data = <String, dynamic>{};
+    data['conversationID'] = conversationID;
+    data['conversationType'] = conversationType;
+    data['userID'] = userID;
+    data['groupID'] = groupID;
+    data['showName'] = showName;
+    data['faceURL'] = faceURL;
+    data['recvMsgOpt'] = recvMsgOpt;
+    data['unreadCount'] = unreadCount;
+    data['latestMsg'] = latestMsg?.toJson();
+    data['latestMsgSendTime'] = latestMsgSendTime;
+    data['draftText'] = draftText;
+    data['draftTextTime'] = draftTextTime;
+    data['isPinned'] = isPinned;
+    data['isPrivateChat'] = isPrivateChat;
+    data['burnDuration'] = burnDuration;
+    data['isNotInGroup'] = isNotInGroup;
+    data['groupAtType'] = groupAtType;
+    data['ex'] = ex;
+    data['isMsgDestruct'] = isMsgDestruct;
+    data['msgDestructTime'] = msgDestructTime;
     return data;
   }
 
@@ -145,14 +146,19 @@ class ConversationInfo {
   bool get isSingleChat => conversationType == ConversationType.single;
 
   // Check if it's a group chat
-  bool get isGroupChat => conversationType == ConversationType.group || conversationType == ConversationType.superGroup;
+  bool get isGroupChat =>
+      conversationType == ConversationType.group ||
+      conversationType == ConversationType.superGroup;
 
   // Check if it's a valid conversation (not in a group if isNotInGroup is true)
   bool get isValid => isSingleChat || (isGroupChat && !isNotInGroup!);
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is ConversationInfo && runtimeType == other.runtimeType && conversationID == other.conversationID;
+      identical(this, other) ||
+      other is ConversationInfo &&
+          runtimeType == other.runtimeType &&
+          conversationID == other.conversationID;
 
   @override
   int get hashCode => conversationID.hashCode;

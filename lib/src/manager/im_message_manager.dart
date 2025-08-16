@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_openim_sdk/flutter_openim_sdk.dart';
 
 class MessageManager {
-  MethodChannel _channel;
+  final MethodChannel _channel;
 
   OnMsgSendProgressListener? msgSendProgressListener;
   late OnAdvancedMsgListener msgListener;
@@ -12,7 +12,7 @@ class MessageManager {
 
   /// Message listener
   Future setAdvancedMsgListener(OnAdvancedMsgListener listener) {
-    this.msgListener = listener;
+    msgListener = listener;
     // advancedMsgListeners.add(listener);
     return _channel.invokeMethod(
         'setAdvancedMsgListener',
@@ -45,8 +45,8 @@ class MessageManager {
               _buildParam({
                 'message': message.toJson(),
                 'offlinePushInfo': offlinePushInfo.toJson(),
-                'userID': userID ?? '',
-                'groupID': groupID ?? '',
+                'userID': userID,
+                'groupID': groupID,
                 'isOnlineOnly': isOnlineOnly,
                 'operationID': Utils.checkOperationID(operationID),
               }))
@@ -147,7 +147,8 @@ class MessageManager {
 
   /// Typing status update
   /// [msgTip] Custom content
-  @Deprecated('Use [OpenIM.iMManager.conversationManager.changeInputStates(conversationID:focus:)] instead')
+  @Deprecated(
+      'Use [OpenIM.iMManager.conversationManager.changeInputStates(conversationID:focus:)] instead')
   Future typingStatusUpdate({
     required String userID,
     String? msgTip,
@@ -527,7 +528,8 @@ class MessageManager {
                 },
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toObj(value, (map) => SearchResult.fromJson(map)));
+          .then((value) =>
+              Utils.toObj(value, (map) => SearchResult.fromJson(map)));
 
   /// Revoke a message
   /// [message] The message to be revoked
@@ -583,7 +585,8 @@ class MessageManager {
                 'viewType': viewType.rawValue,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toObj(value, (map) => AdvancedMessage.fromJson(map)));
+          .then((value) =>
+              Utils.toObj(value, (map) => AdvancedMessage.fromJson(map)));
 
   /// Get chat history (newly received chat history after startMsg). Used for locating a specific message in global search and then fetching messages received after that message.
   /// [conversationID] Conversation ID, can be used for querying notifications
@@ -606,7 +609,8 @@ class MessageManager {
                 'viewType': viewType.rawValue,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toObj(value, (map) => AdvancedMessage.fromJson(map)));
+          .then((value) =>
+              Utils.toObj(value, (map) => AdvancedMessage.fromJson(map)));
 
   /// Find message details
   /// [conversationID] Conversation ID
@@ -622,7 +626,8 @@ class MessageManager {
                 'searchParams': searchParams.map((e) => e.toJson()).toList(),
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toObj(value, (map) => SearchResult.fromJson(map)));
+          .then((value) =>
+              Utils.toObj(value, (map) => SearchResult.fromJson(map)));
 
   /// Rich text message
   /// [text] Input content
@@ -756,7 +761,7 @@ class MessageManager {
 
   ///
   Future setCustomBusinessListener(OnCustomBusinessListener listener) {
-    this.customBusinessListener = listener;
+    customBusinessListener = listener;
     return _channel.invokeMethod('setCustomBusinessListener', _buildParam({}));
   }
 

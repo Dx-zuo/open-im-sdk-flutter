@@ -1,3 +1,6 @@
+// import 'package:media_kit/media_kit.dart';
+// import 'package:openim_common/openim_common.dart';
+
 class InitConfig {
   String systemType;
   int platformID;
@@ -8,6 +11,9 @@ class InitConfig {
   bool isLogStandardOutput;
   String? logFilePath;
   bool enabledCompression;
+  static late String _appName;
+
+  static late String cachePath;
 
   InitConfig({
     required this.platformID,

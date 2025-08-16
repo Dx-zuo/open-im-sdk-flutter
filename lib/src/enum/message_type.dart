@@ -39,6 +39,18 @@ class MessageType {
   /// Custom Emoji
   static const customFace = 115;
 
+  /// Advanced Revoke
+  static const advancedRevoke = 116;
+
+  /// revoke
+  static const revoke = 117;
+
+  /// typingStatusUpdate
+  static const typingStatusUpdate = 118;
+
+  // face
+  static const face = 11001;
+
   /// Group Message Has Read Receipt (Deprecated in v3)
   @Deprecated('Use GroupHasReadReceiptNotification instead')
   static const groupHasReadReceipt = 116;

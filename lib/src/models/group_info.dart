@@ -93,33 +93,38 @@ class GroupInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['groupID'] = this.groupID;
-    data['groupName'] = this.groupName;
-    data['notification'] = this.notification;
-    data['introduction'] = this.introduction;
-    data['faceURL'] = this.faceURL;
-    data['ownerUserID'] = this.ownerUserID;
-    data['createTime'] = this.createTime;
-    data['memberCount'] = this.memberCount;
-    data['status'] = this.status;
-    data['creatorUserID'] = this.creatorUserID;
-    data['groupType'] = this.groupType;
-    data['ex'] = this.ex;
-    data['needVerification'] = this.needVerification;
-    data['lookMemberInfo'] = this.lookMemberInfo;
-    data['applyMemberFriend'] = this.applyMemberFriend;
-    data['notificationUpdateTime'] = this.notificationUpdateTime;
-    data['notificationUserID'] = this.notificationUserID;
+    final data = <String, dynamic>{};
+    data['groupID'] = groupID;
+    data['groupName'] = groupName;
+    data['notification'] = notification;
+    data['introduction'] = introduction;
+    data['faceURL'] = faceURL;
+    data['ownerUserID'] = ownerUserID;
+    data['createTime'] = createTime;
+    data['memberCount'] = memberCount;
+    data['status'] = status;
+    data['creatorUserID'] = creatorUserID;
+    data['groupType'] = groupType;
+    data['ex'] = ex;
+    data['needVerification'] = needVerification;
+    data['lookMemberInfo'] = lookMemberInfo;
+    data['applyMemberFriend'] = applyMemberFriend;
+    data['notificationUpdateTime'] = notificationUpdateTime;
+    data['notificationUserID'] = notificationUserID;
     return data;
   }
 
   /// Corresponding Conversation Type for Group Type
-  int get sessionType => groupType == GroupType.general ? ConversationType.group : ConversationType.superGroup;
+  int get sessionType => groupType == GroupType.general
+      ? ConversationType.group
+      : ConversationType.superGroup;
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is GroupInfo && runtimeType == other.runtimeType && groupID == other.groupID;
+      identical(this, other) ||
+      other is GroupInfo &&
+          runtimeType == other.runtimeType &&
+          groupID == other.groupID;
 
   @override
   int get hashCode => groupID.hashCode;
@@ -163,19 +168,23 @@ class GroupMembersInfo {
   /// Inviter's User ID
   String? inviterUserID;
 
+  /// Friend Remark TODO: 待实现
+  String? friendRemark;
+
   GroupMembersInfo({
-    this.groupID,
-    this.userID,
-    this.roleLevel,
-    this.joinTime,
-    this.nickname,
-    this.faceURL,
-    this.ex,
-    this.joinSource,
-    this.operatorUserID,
-    this.muteEndTime,
-    this.appManagerLevel,
-    this.inviterUserID,
+    groupID,
+    userID,
+    roleLevel,
+    joinTime,
+    nickname,
+    faceURL,
+    ex,
+    joinSource,
+    operatorUserID,
+    muteEndTime,
+    appManagerLevel,
+    inviterUserID,
+    friendRemark,
   });
 
   GroupMembersInfo.fromJson(Map<String, dynamic> json) {
@@ -191,22 +200,24 @@ class GroupMembersInfo {
     muteEndTime = json['muteEndTime'];
     appManagerLevel = json['appManagerLevel'];
     inviterUserID = json['inviterUserID'];
+    friendRemark = json['friendRemark'];
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['groupID'] = this.groupID;
-    data['userID'] = this.userID;
-    data['roleLevel'] = this.roleLevel;
-    data['joinTime'] = this.joinTime;
-    data['nickname'] = this.nickname;
-    data['faceURL'] = this.faceURL;
-    data['ex'] = this.ex;
-    data['joinSource'] = this.joinSource;
-    data['operatorUserID'] = this.operatorUserID;
-    data['muteEndTime'] = this.muteEndTime;
-    data['appManagerLevel'] = this.appManagerLevel;
-    data['inviterUserID'] = this.inviterUserID;
+    final data = <String, dynamic>{};
+    data['groupID'] = groupID;
+    data['userID'] = userID;
+    data['roleLevel'] = roleLevel;
+    data['joinTime'] = joinTime;
+    data['nickname'] = nickname;
+    data['faceURL'] = faceURL;
+    data['ex'] = ex;
+    data['joinSource'] = joinSource;
+    data['operatorUserID'] = operatorUserID;
+    data['muteEndTime'] = muteEndTime;
+    data['appManagerLevel'] = appManagerLevel;
+    data['inviterUserID'] = inviterUserID;
+    data['friendRemark'] = friendRemark;
     return data;
   }
 
@@ -230,7 +241,7 @@ class GroupMemberRole {
   /// [GroupRoleLevel] 1: Normal Member, 2: Group Owner, 3: Administrator
   int? roleLevel;
 
-  GroupMemberRole({this.userID, this.roleLevel = 1});
+  GroupMemberRole({userID, roleLevel = 1});
 
   GroupMemberRole.fromJson(Map<String, dynamic> json) {
     userID = json['userID'];
@@ -238,9 +249,9 @@ class GroupMemberRole {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['roleLevel'] = this.roleLevel;
+    final data = <String, dynamic>{};
+    data['userID'] = userID;
+    data['roleLevel'] = roleLevel;
     return data;
   }
 }
@@ -320,30 +331,30 @@ class GroupApplicationInfo {
   String? inviterUserID;
 
   GroupApplicationInfo({
-    this.groupID,
-    this.groupName,
-    this.notification,
-    this.introduction,
-    this.groupFaceURL,
-    this.createTime,
-    this.status,
-    this.creatorUserID,
-    this.groupType,
-    this.ownerUserID,
-    this.memberCount,
-    this.userID,
-    this.nickname,
-    this.userFaceURL,
-    this.gender,
-    this.handleResult,
-    this.reqMsg,
-    this.handledMsg,
-    this.reqTime,
-    this.handleUserID,
-    this.handledTime,
-    this.ex,
-    this.inviterUserID,
-    this.joinSource,
+    groupID,
+    groupName,
+    notification,
+    introduction,
+    groupFaceURL,
+    createTime,
+    status,
+    creatorUserID,
+    groupType,
+    ownerUserID,
+    memberCount,
+    userID,
+    nickname,
+    userFaceURL,
+    gender,
+    handleResult,
+    reqMsg,
+    handledMsg,
+    reqTime,
+    handleUserID,
+    handledTime,
+    ex,
+    inviterUserID,
+    joinSource,
   });
 
   GroupApplicationInfo.fromJson(Map<String, dynamic> json) {
@@ -374,31 +385,31 @@ class GroupApplicationInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['groupID'] = this.groupID;
-    data['groupName'] = this.groupName;
-    data['notification'] = this.notification;
-    data['introduction'] = this.introduction;
-    data['groupFaceURL'] = this.groupFaceURL;
-    data['createTime'] = this.createTime;
-    data['status'] = this.status;
-    data['creatorUserID'] = this.creatorUserID;
-    data['groupType'] = this.groupType;
-    data['ownerUserID'] = this.ownerUserID;
-    data['memberCount'] = this.memberCount;
-    data['userID'] = this.userID;
-    data['nickname'] = this.nickname;
-    data['userFaceURL'] = this.userFaceURL;
-    data['gender'] = this.gender;
-    data['handleResult'] = this.handleResult;
-    data['reqMsg'] = this.reqMsg;
-    data['handledMsg'] = this.handledMsg;
-    data['reqTime'] = this.reqTime;
-    data['handleUserID'] = this.handleUserID;
-    data['handledTime'] = this.handledTime;
-    data['ex'] = this.ex;
-    data['inviterUserID'] = this.inviterUserID;
-    data['joinSource'] = this.joinSource;
+    final data = <String, dynamic>{};
+    data['groupID'] = groupID;
+    data['groupName'] = groupName;
+    data['notification'] = notification;
+    data['introduction'] = introduction;
+    data['groupFaceURL'] = groupFaceURL;
+    data['createTime'] = createTime;
+    data['status'] = status;
+    data['creatorUserID'] = creatorUserID;
+    data['groupType'] = groupType;
+    data['ownerUserID'] = ownerUserID;
+    data['memberCount'] = memberCount;
+    data['userID'] = userID;
+    data['nickname'] = nickname;
+    data['userFaceURL'] = userFaceURL;
+    data['gender'] = gender;
+    data['handleResult'] = handleResult;
+    data['reqMsg'] = reqMsg;
+    data['handledMsg'] = handledMsg;
+    data['reqTime'] = reqTime;
+    data['handleUserID'] = handleUserID;
+    data['handledTime'] = handledTime;
+    data['ex'] = ex;
+    data['inviterUserID'] = inviterUserID;
+    data['joinSource'] = joinSource;
     return data;
   }
 }
@@ -408,7 +419,7 @@ class GroupInviteResult {
   String? userID;
   int? result;
 
-  GroupInviteResult({this.userID, this.result});
+  GroupInviteResult({userID, result});
 
   GroupInviteResult.fromJson(Map<String, dynamic> json) {
     userID = json['userID'];
@@ -416,96 +427,9 @@ class GroupInviteResult {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['result'] = this.result;
-    return data;
-  }
-}
-
-class GetGroupApplicationListAsRecipientReq {
-  final List<String> groupIDs;
-  final List<int> handleResults;
-  final int offset;
-  final int count;
-
-  GetGroupApplicationListAsRecipientReq({ 
-    this.groupIDs = const [],
-    this.handleResults = const [],
-    required this.offset,
-    required this.count,
-  });
-
-  GetGroupApplicationListAsRecipientReq.fromJson(Map<String, dynamic> json)
-      : groupIDs = json['groupIDs'] == null ? [] : List<String>.from(json['groupIDs'].map((x) => x)),
-        handleResults = json['handleResults'] == null ? [] : List<int>.from(json['handleResults'].map((x) => x)),
-        offset = json['offset'],
-        count = json['count'];
-
-  Map<String, dynamic> toJson() {
     final data = <String, dynamic>{};
-    data['groupIDs'] = groupIDs;
-    data['handleResults'] = handleResults;
-    data['offset'] = offset;
-    data['count'] = count;
+    data['userID'] = userID;
+    data['result'] = result;
     return data;
-  }
-
-  @override
-  String toString() {
-    return 'GetGroupApplicationListAsRecipientReq{groupIDs: $groupIDs, handleResults: $handleResults, offset: $offset, count: $count}';
-  }
-}
-
-class GetGroupApplicationListAsApplicantReq {
-  final List<String> groupIDs;
-  final List<int> handleResults;
-  final int offset;
-  final int count;
-
-  GetGroupApplicationListAsApplicantReq({
-    this.groupIDs = const [],
-    this.handleResults = const [],
-    required this.offset,
-    required this.count,
-  });
-
-  GetGroupApplicationListAsApplicantReq.fromJson(Map<String, dynamic> json)
-      : groupIDs = json['groupIDs'] == null ? [] : List<String>.from(json['groupIDs'].map((x) => x)),
-        handleResults = json['handleResults'] == null ? [] : List<int>.from(json['handleResults'].map((x) => x)),
-        offset = json['offset'],
-        count = json['count'];
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['groupIDs'] = groupIDs;
-    data['handleResults'] = handleResults;
-    data['offset'] = offset;
-    data['count'] = count;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'GetGroupApplicationListAsApplicantReq{groupIDs: $groupIDs, handleResults: $handleResults, offset: $offset, count: $count}';
-  }
-}
-
-class GetGroupApplicationUnhandledCountReq {
-  final int time;
-
-  GetGroupApplicationUnhandledCountReq({this.time = 0});
-
-  GetGroupApplicationUnhandledCountReq.fromJson(Map<String, dynamic> json) : time = json['time'];
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['time'] = time;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'GetGroupApplicationUnhandledCountReq{time: $time}';
   }
 }

@@ -3,125 +3,341 @@ import 'dart:io';
 import 'package:flutter_openim_sdk/flutter_openim_sdk.dart';
 
 class Message {
-  /// Message ID, a unique identifier.
+  /// 消息ID，唯一标识符
   String? clientMsgID;
 
-  /// Server-generated ID.
+  /// 服务器生成的ID
   String? serverMsgID;
 
-  /// Creation time.
+  /// 创建时间
   int? createTime;
 
-  /// Sending time.
+  /// 发送时间
   int? sendTime;
 
-  /// Conversation type [ConversationType].
+  /// 会话类型 [ConversationType]
   int? sessionType;
 
-  /// Sender's ID.
+  /// 发送者ID
   String? sendID;
 
-  /// Receiver's ID.
+  /// 接收者ID
   String? recvID;
 
-  /// Source.
+  /// 消息来源
   int? msgFrom;
 
-  /// Message type [MessageType].
+  /// 消息类型 [MessageType]
   int? contentType;
 
-  /// Platform [Platform].
+  /// 平台 [Platform]
   int? senderPlatformID;
 
-  /// Sender's nickname.
+  /// 发送者昵称
   String? senderNickname;
 
-  /// Sender's avatar.
+  /// 发送者头像
   String? senderFaceUrl;
 
-  /// Group ID.
+  /// 群组ID
   String? groupID;
 
-  /// Message localEx.
+  /// 消息本地扩展字段
   String? localEx;
 
-  /// Message sequence number.
+  /// 消息序列号
   int? seq;
 
-  /// Whether it's read.
+  /// 是否已读
   bool? isRead;
 
-  /// Read time.
+  /// 已读时间
   int? hasReadTime;
 
-  /// Message sending status [MessageStatus].
+  /// 消息发送状态 [MessageStatus]
   int? status;
 
-  /// Is it a reaction.
+  /// 是否是回应消息
   bool? isReact;
 
-  /// Is it an external extension.
+  /// 是否是外部扩展
   bool? isExternalExtensions;
 
-  /// Offline display content.
+  /// 离线推送内容
   OfflinePushInfo? offlinePush;
 
-  /// Additional information.
+  /// 附加信息
   String? attachedInfo;
 
-  /// Extended information.
+  /// 扩展信息
   String? ex;
 
-  /// Custom extended information, currently used for message time segmentation on the client side.
+  /// 自定义扩展信息，目前用于客户端消息时间分段
   Map<String, dynamic> exMap = {};
 
-  /// Image.
+  /// 图片消息元素
   PictureElem? pictureElem;
 
-  /// Voice.
+  /// 语音消息元素
   SoundElem? soundElem;
 
-  /// Video.
+  /// 视频消息元素
   VideoElem? videoElem;
 
-  /// File.
+  /// 文件消息元素
   FileElem? fileElem;
 
-  /// @ Information.
+  /// @消息元素
   AtTextElem? atTextElem;
 
-  /// Location.
+  /// 位置消息元素
   LocationElem? locationElem;
 
-  /// Custom.
+  /// 自定义消息元素
   CustomElem? customElem;
 
-  /// Quote.
+  /// 引用消息元素
   QuoteElem? quoteElem;
 
-  /// Merge.
+  /// 合并消息元素
   MergeElem? mergeElem;
 
-  /// Notification.
+  /// 通知消息元素
   NotificationElem? notificationElem;
 
-  /// Custom emoji.
+  /// 自定义表情元素
   FaceElem? faceElem;
 
-  /// Additional information.
+  /// 附加信息元素
   AttachedInfoElem? attachedInfoElem;
 
-  /// Text content.
+  /// 文本内容元素
   TextElem? textElem;
 
-  /// Business card.
+  /// 名片消息元素
   CardElem? cardElem;
 
-  ///
+  /// 高级文本元素
   AdvancedTextElem? advancedTextElem;
 
-  ///
+  /// 输入状态元素
   TypingElem? typingElem;
+
+  // ========== Message兼容性扩展字段开始 ==========
+  // 以下字段为Message独有，添加用于实现完全兼容
+
+  /// 消息发送进度，只有多媒体消息才会有，其余消息为100
+  int? progress;
+
+  /// 消息发送者好友备注，只有当与消息发送者有好友关系，且给好友设置过备注，才会有值
+  String? friendRemark;
+
+  /// 发送者在群中的名片
+  String? nameCard;
+
+  /// 消息接收者用户ID (单聊时使用)
+  String? userID;
+
+  /// UI消息状态(仅用于UI显示)
+  int? uiStatus;
+
+  /// 消息是否接收方已读，仅c2c消息有效
+  bool? isPeerRead;
+
+  /// 消息优先级
+  int? priority;
+
+  /// 消息的本地自定义字段（string类型），只存在于本地，删除应用后丢失
+  String? localCustomData;
+
+  /// 消息的本地自定义字段（int类型），只存在于本地，删除应用后丢失
+  int? localCustomInt;
+
+  /// 云端自定义数据
+  String? cloudCustomData;
+
+  /// 合并消息random字段
+  int? random;
+
+  /// 消息是否计入会话未读数
+  bool? isExcludedFromUnreadCount;
+
+  /// 消息是否计入会话lastMessage
+  bool? isExcludedFromLastMessage;
+
+  /// 消息是否支持消息扩展
+  bool? isSupportMessageExtension;
+
+  /// 来自web的消息，仅在flutter for web时有用
+  String? messageFromWeb;
+
+  /// 消息id，仅在createXXXMessage后sendMessage调用异步返回后有效
+  String? id;
+
+  /// 是否要群消息已读回执
+  bool? needReadReceipt;
+
+  /// 消息是否有风险内容
+  bool? hasRiskContent;
+
+  /// 消息撤回原因
+  String? revokeReason;
+
+  /// 是否是广播消息
+  bool? isBroadcastMessage;
+
+  /// 消息是否本地不打击
+  bool? isExcludedFromContentModeration;
+
+  /// 是否在线消息
+  bool? isOnlineOnly;
+
+  /// 如果需要转发一条消息，不能直接调用sendMessage接口发送原消息，该字段设置为true再发送
+  bool? isForwardMessage;
+
+  /// 指定群消息接收成员（定向消息）
+  List<String>? targetGroupMemberList;
+
+  /// 消息元素列表(扩展用)
+  List<dynamic> elemList = [];
+
+  /// 是否是当前登录用户的消息
+  bool? isSelf;
+
+  // Message兼容元素
+  /// 图片消息元素 (Message格式)
+  dynamic imageElem;
+
+  /// 群@消息@数组
+  List<String>? groupAtUserList;
+
+  /// 时间戳 (兼容Message的timestamp字段)
+  int? get timestamp => sendTime;
+  set timestamp(int? value) => sendTime = value;
+
+  /// 消息ID (兼容Message的msgID字段)
+  String? get msgID => clientMsgID;
+  set msgID(String? value) => clientMsgID = value;
+
+  /// 发送者 (兼容Message的sender字段)
+  String? get sender => sendID;
+  set sender(String? value) => sendID = value;
+
+  /// 发送者昵称 (兼容Message的nickName字段)
+  String? get nickName => senderNickname;
+  set nickName(String? value) => senderNickname = value;
+
+  /// 发送者头像 (兼容Message的faceUrl字段)
+  String? get faceUrl => senderFaceUrl;
+  set faceUrl(String? value) => senderFaceUrl = value;
+
+  /// 发送者头像URL (兼容不同命名)
+  String? get faceURL => senderFaceUrl;
+
+  /// 消息类型 (兼容Message的elemType字段)
+  int get elemType => contentType ?? 0;
+  set elemType(int value) => contentType = value;
+
+  // ========== Message兼容性方法开始 ==========
+
+  /// 判断是否是当前登录用户的消息
+  /// 兼容Message的getIsSelf逻辑
+  bool get getIsSelf {
+    // 1. 优先使用已设置的 isSelf 字段
+    if (isSelf != null) {
+      return isSelf ?? false;
+    }
+
+    // 2. 获取当前登录用户 ID
+    final currentUserID = OpenIM.iMManager.userID;
+    if (currentUserID.isEmpty) {
+      return false;
+    }
+
+    // 3. 使用 sendID 字段判断
+    if (sendID != null && sendID!.isNotEmpty) {
+      final isSelfMessage =
+          sendID!.toLowerCase() == currentUserID.toLowerCase();
+      if (isSelfMessage) {
+        // 缓存结果
+        isSelf = true;
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  // /// 获取消息内容摘要文本
+  // /// 兼容Message的消息内容获取逻辑
+  // String getMessageContentText() {
+  //   switch (contentType) {
+  //     case 101: // 文本消息
+  //       return textElem?.text ?? '';
+  //     case 102: // 图片消息
+  //       return '[图片]';
+  //     case 103: // 语音消息
+  //       return '[语音]';
+  //     case 104: // 视频消息
+  //       return '[视频]';
+  //     case 105: // 文件消息
+  //       return '[文件]';
+  //     case 106: // @消息
+  //       return atTextElem?.text ?? '';
+  //     case 107: // 合并消息
+  //       return '[聊天记录]';
+  //     case 108: // 名片消息
+  //       return '[名片]';
+  //     case 109: // 位置消息
+  //       return '[位置]';
+  //     case 110: // 自定义消息
+  //       return '[自定义消息]';
+  //     default:
+  //       return '[未知消息]';
+  //   }
+  // }
+
+  // /// 更新消息状态
+  // /// 兼容Message的消息状态更新逻辑
+  // void updateStatus(int newStatus) {
+  //   status = newStatus;
+  // }
+
+  // /// 复制消息并更新指定字段
+  // /// 兼容Message的copyWith模式
+  // Message copyWith({
+  //   String? msgID,
+  //   int? timestamp,
+  //   int? progress,
+  //   String? sender,
+  //   String? nickName,
+  //   String? friendRemark,
+  //   String? faceUrl,
+  //   String? nameCard,
+  //   String? groupID,
+  //   String? userID,
+  //   int? uiStatus,
+  //   int? status,
+  //   int? elemType,
+  //   bool? isSelf,
+  //   bool? isRead,
+  //   bool? isPeerRead,
+  // }) {
+  //   return Message(
+  //     clientMsgID: msgID ?? this.clientMsgID,
+  //     sendTime: timestamp ?? this.sendTime,
+  //     sendID: sender ?? this.sendID,
+  //     senderNickname: nickName ?? this.senderNickname,
+  //     senderFaceUrl: faceUrl ?? this.senderFaceUrl,
+  //     groupID: groupID ?? this.groupID,
+  //     status: status ?? this.status,
+  //     contentType: elemType ?? this.contentType,
+  //     isRead: isRead ?? this.isRead,
+  //     // ... 其他字段
+  //   );
+  // }
+
+  // ========== Message兼容性扩展字段结束 ==========
 
   Message({
     this.clientMsgID,
@@ -183,81 +399,151 @@ class Message {
     seq = json['seq'];
     isRead = json['isRead'];
     status = json['status'];
-    offlinePush = json['offlinePush'] != null ? OfflinePushInfo.fromJson(json['offlinePush']) : null;
+    offlinePush = json['offlinePush'] != null
+        ? OfflinePushInfo.fromJson(json['offlinePush'])
+        : null;
     attachedInfo = json['attachedInfo'];
     ex = json['ex'];
     exMap = json['exMap'] ?? {};
     sessionType = json['sessionType'];
-    pictureElem = json['pictureElem'] != null ? PictureElem.fromJson(json['pictureElem']) : null;
-    soundElem = json['soundElem'] != null ? SoundElem.fromJson(json['soundElem']) : null;
-    videoElem = json['videoElem'] != null ? VideoElem.fromJson(json['videoElem']) : null;
-    fileElem = json['fileElem'] != null ? FileElem.fromJson(json['fileElem']) : null;
-    atTextElem = json['atTextElem'] != null ? AtTextElem.fromJson(json['atTextElem']) : null;
-    locationElem = json['locationElem'] != null ? LocationElem.fromJson(json['locationElem']) : null;
+    pictureElem = json['pictureElem'] != null
+        ? PictureElem.fromJson(json['pictureElem'])
+        : null;
+    soundElem = json['soundElem'] != null
+        ? SoundElem.fromJson(json['soundElem'])
+        : null;
+    videoElem = json['videoElem'] != null
+        ? VideoElem.fromJson(json['videoElem'])
+        : null;
+    fileElem =
+        json['fileElem'] != null ? FileElem.fromJson(json['fileElem']) : null;
+    atTextElem = json['atTextElem'] != null
+        ? AtTextElem.fromJson(json['atTextElem'])
+        : null;
+    locationElem = json['locationElem'] != null
+        ? LocationElem.fromJson(json['locationElem'])
+        : null;
 
-    customElem = json['customElem'] != null ? CustomElem.fromJson(json['customElem']) : null;
-    quoteElem = json['quoteElem'] != null ? QuoteElem.fromJson(json['quoteElem']) : null;
-    mergeElem = json['mergeElem'] != null ? MergeElem.fromJson(json['mergeElem']) : null;
-    notificationElem = json['notificationElem'] != null ? NotificationElem.fromJson(json['notificationElem']) : null;
-    faceElem = json['faceElem'] != null ? FaceElem.fromJson(json['faceElem']) : null;
-    attachedInfoElem = json['attachedInfoElem'] != null ? AttachedInfoElem.fromJson(json['attachedInfoElem']) : null;
+    customElem = json['customElem'] != null
+        ? CustomElem.fromJson(json['customElem'])
+        : null;
+    quoteElem = json['quoteElem'] != null
+        ? QuoteElem.fromJson(json['quoteElem'])
+        : null;
+    mergeElem = json['mergeElem'] != null
+        ? MergeElem.fromJson(json['mergeElem'])
+        : null;
+    notificationElem = json['notificationElem'] != null
+        ? NotificationElem.fromJson(json['notificationElem'])
+        : null;
+    faceElem =
+        json['faceElem'] != null ? FaceElem.fromJson(json['faceElem']) : null;
+    attachedInfoElem = json['attachedInfoElem'] != null
+        ? AttachedInfoElem.fromJson(json['attachedInfoElem'])
+        : null;
     hasReadTime = json['hasReadTime'] ?? attachedInfoElem?.hasReadTime;
     isExternalExtensions = json['isExternalExtensions'];
     isReact = json['isReact'];
-    textElem = json['textElem'] != null ? TextElem.fromJson(json['textElem']) : null;
-    cardElem = json['cardElem'] != null ? CardElem.fromJson(json['cardElem']) : null;
-    advancedTextElem = json['advancedTextElem'] != null ? AdvancedTextElem.fromJson(json['advancedTextElem']) : null;
-    typingElem = json['typingElem'] != null ? TypingElem.fromJson(json['typingElem']) : null;
+    textElem =
+        json['textElem'] != null ? TextElem.fromJson(json['textElem']) : null;
+    cardElem =
+        json['cardElem'] != null ? CardElem.fromJson(json['cardElem']) : null;
+    advancedTextElem = json['advancedTextElem'] != null
+        ? AdvancedTextElem.fromJson(json['advancedTextElem'])
+        : null;
+    typingElem = json['typingElem'] != null
+        ? TypingElem.fromJson(json['typingElem'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['clientMsgID'] = this.clientMsgID;
-    data['serverMsgID'] = this.serverMsgID;
-    data['createTime'] = this.createTime;
-    data['sendTime'] = this.sendTime;
-    data['sendID'] = this.sendID;
-    data['recvID'] = this.recvID;
-    data['msgFrom'] = this.msgFrom;
-    data['contentType'] = this.contentType;
-    data['senderPlatformID'] = this.senderPlatformID;
-    data['senderNickname'] = this.senderNickname;
-    data['senderFaceUrl'] = this.senderFaceUrl;
-    data['groupID'] = this.groupID;
-    data['localEx'] = this.localEx;
-    data['seq'] = this.seq;
-    data['isRead'] = this.isRead;
-    data['hasReadTime'] = this.hasReadTime;
-    data['status'] = this.status;
-    data['offlinePush'] = this.offlinePush?.toJson();
-    data['attachedInfo'] = this.attachedInfo;
-    data['ex'] = this.ex;
-    data['exMap'] = this.exMap;
-    data['sessionType'] = this.sessionType;
-    data['pictureElem'] = this.pictureElem?.toJson();
-    data['soundElem'] = this.soundElem?.toJson();
-    data['videoElem'] = this.videoElem?.toJson();
-    data['fileElem'] = this.fileElem?.toJson();
-    data['atTextElem'] = this.atTextElem?.toJson();
-    data['locationElem'] = this.locationElem?.toJson();
-    data['customElem'] = this.customElem?.toJson();
-    data['quoteElem'] = this.quoteElem?.toJson();
-    data['mergeElem'] = this.mergeElem?.toJson();
-    data['notificationElem'] = this.notificationElem?.toJson();
-    data['faceElem'] = this.faceElem?.toJson();
-    data['attachedInfoElem'] = this.attachedInfoElem?.toJson();
-    data['isExternalExtensions'] = this.isExternalExtensions;
-    data['isReact'] = this.isReact;
-    data['textElem'] = this.textElem?.toJson();
-    data['cardElem'] = this.cardElem?.toJson();
-    data['advancedTextElem'] = this.advancedTextElem?.toJson();
-    data['typingElem'] = this.typingElem?.toJson();
+    final data = <String, dynamic>{};
+    data['clientMsgID'] = clientMsgID;
+    data['serverMsgID'] = serverMsgID;
+    data['createTime'] = createTime;
+    data['sendTime'] = sendTime;
+    data['sendID'] = sendID;
+    data['recvID'] = recvID;
+    data['msgFrom'] = msgFrom;
+    data['contentType'] = contentType;
+    data['senderPlatformID'] = senderPlatformID;
+    data['senderNickname'] = senderNickname;
+    data['senderFaceUrl'] = senderFaceUrl;
+    data['groupID'] = groupID;
+    data['localEx'] = localEx;
+    data['seq'] = seq;
+    data['isRead'] = isRead;
+    data['hasReadTime'] = hasReadTime;
+    data['status'] = status;
+    data['offlinePush'] = offlinePush?.toJson();
+    data['attachedInfo'] = attachedInfo;
+    data['ex'] = ex;
+    data['exMap'] = exMap;
+    data['sessionType'] = sessionType;
+    data['pictureElem'] = pictureElem?.toJson();
+    data['soundElem'] = soundElem?.toJson();
+    data['videoElem'] = videoElem?.toJson();
+    data['fileElem'] = fileElem?.toJson();
+    data['atTextElem'] = atTextElem?.toJson();
+    data['locationElem'] = locationElem?.toJson();
+    data['customElem'] = customElem?.toJson();
+    data['quoteElem'] = quoteElem?.toJson();
+    data['mergeElem'] = mergeElem?.toJson();
+    data['notificationElem'] = notificationElem?.toJson();
+    data['faceElem'] = faceElem?.toJson();
+    data['attachedInfoElem'] = attachedInfoElem?.toJson();
+    data['isExternalExtensions'] = isExternalExtensions;
+    data['isReact'] = isReact;
+    data['textElem'] = textElem?.toJson();
+    data['cardElem'] = cardElem?.toJson();
+    data['advancedTextElem'] = advancedTextElem?.toJson();
+    data['typingElem'] = typingElem?.toJson();
+
+    // Message兼容字段的JSON序列化 (注释状态)
+    // data['progress'] = progress;
+    // data['friendRemark'] = friendRemark;
+    // data['nameCard'] = nameCard;
+    // data['userID'] = userID;
+    // data['uiStatus'] = uiStatus;
+    // data['isPeerRead'] = isPeerRead;
+    // data['priority'] = priority;
+    // data['localCustomData'] = localCustomData;
+    // data['localCustomInt'] = localCustomInt;
+    // data['cloudCustomData'] = cloudCustomData;
+    // data['random'] = random;
+    // data['isExcludedFromUnreadCount'] = isExcludedFromUnreadCount;
+    // data['isExcludedFromLastMessage'] = isExcludedFromLastMessage;
+    // data['isSupportMessageExtension'] = isSupportMessageExtension;
+    // data['messageFromWeb'] = messageFromWeb;
+    // data['id'] = id;
+    // data['needReadReceipt'] = needReadReceipt;
+    // data['hasRiskContent'] = hasRiskContent;
+    // data['revokeReason'] = revokeReason;
+    // data['isBroadcastMessage'] = isBroadcastMessage;
+    // data['isExcludedFromContentModeration'] = isExcludedFromContentModeration;
+    // data['isOnlineOnly'] = isOnlineOnly;
+    // data['isForwardMessage'] = isForwardMessage;
+    // data['targetGroupMemberList'] = targetGroupMemberList;
+    // data['elemList'] = elemList;
+    // data['isSelf'] = isSelf;
+
+    // 兼容Message字段映射
+    // data['msgID'] = clientMsgID;
+    // data['timestamp'] = sendTime;
+    // data['sender'] = sendID;
+    // data['nickName'] = senderNickname;
+    // data['faceUrl'] = senderFaceUrl;
+    // data['elemType'] = contentType;
+
     return data;
   }
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is Message && runtimeType == other.runtimeType && clientMsgID == other.clientMsgID;
+      identical(this, other) ||
+      other is Message &&
+          runtimeType == other.runtimeType &&
+          clientMsgID == other.clientMsgID;
 
   @override
   int get hashCode => clientMsgID.hashCode;
@@ -303,73 +589,86 @@ class Message {
     typingElem = message.typingElem;
   }
 
-  /// Single chat message
+  /// 单聊消息
   bool get isSingleChat => sessionType == ConversationType.single;
 
-  /// Group chat message
-  bool get isGroupChat => sessionType == ConversationType.group || sessionType == ConversationType.superGroup;
+  /// 群聊消息
+  bool get isGroupChat =>
+      sessionType == ConversationType.group ||
+      sessionType == ConversationType.superGroup;
 }
 
-/// Image message content
+/// 图片消息内容
 class PictureElem {
-  /// Original path
+  /// 原始路径
   String? sourcePath;
 
-  /// Original picture object
+  /// 原图对象
   PictureInfo? sourcePicture;
 
-  /// Big picture object
+  /// 大图对象
   PictureInfo? bigPicture;
 
-  /// Thumbnail picture object
+  /// 缩略图对象
   PictureInfo? snapshotPicture;
 
-  PictureElem({this.sourcePath, this.sourcePicture, this.bigPicture, this.snapshotPicture});
+  PictureElem(
+      {this.sourcePath,
+      this.sourcePicture,
+      this.bigPicture,
+      this.snapshotPicture});
 
   PictureElem.fromJson(Map<String, dynamic> json) {
     sourcePath = json['sourcePath'];
-    sourcePicture = json['sourcePicture'] != null ? new PictureInfo.fromJson(json['sourcePicture']) : null;
-    bigPicture = json['bigPicture'] != null ? new PictureInfo.fromJson(json['bigPicture']) : null;
-    snapshotPicture = json['snapshotPicture'] != null ? new PictureInfo.fromJson(json['snapshotPicture']) : null;
+    sourcePicture = json['sourcePicture'] != null
+        ? PictureInfo.fromJson(json['sourcePicture'])
+        : null;
+    bigPicture = json['bigPicture'] != null
+        ? PictureInfo.fromJson(json['bigPicture'])
+        : null;
+    snapshotPicture = json['snapshotPicture'] != null
+        ? PictureInfo.fromJson(json['snapshotPicture'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['sourcePath'] = this.sourcePath;
-    if (this.sourcePicture != null) {
-      data['sourcePicture'] = this.sourcePicture?.toJson();
+    final data = <String, dynamic>{};
+    data['sourcePath'] = sourcePath;
+    if (sourcePicture != null) {
+      data['sourcePicture'] = sourcePicture?.toJson();
     }
-    if (this.bigPicture != null) {
-      data['bigPicture'] = this.bigPicture?.toJson();
+    if (bigPicture != null) {
+      data['bigPicture'] = bigPicture?.toJson();
     }
-    if (this.snapshotPicture != null) {
-      data['snapshotPicture'] = this.snapshotPicture?.toJson();
+    if (snapshotPicture != null) {
+      data['snapshotPicture'] = snapshotPicture?.toJson();
     }
     return data;
   }
 }
 
-/// Image information
+/// 图片信息
 class PictureInfo {
   /// ID
   String? uuid;
 
-  /// Image MIME type
+  /// 图片MIME类型
   String? type;
 
-  /// Size
+  /// 大小
   int? size;
 
-  /// Width
+  /// 宽度
   int? width;
 
-  /// Height
+  /// 高度
   int? height;
 
-  /// Image URL
+  /// 图片URL
   String? url;
 
-  PictureInfo({this.uuid, this.type, this.size, this.width, this.height, this.url});
+  PictureInfo(
+      {this.uuid, this.type, this.size, this.width, this.height, this.url});
 
   PictureInfo.fromJson(Map<String, dynamic> json) {
     uuid = json['uuid'];
@@ -381,35 +680,40 @@ class PictureInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['uuid'] = this.uuid;
-    data['type'] = this.type;
-    data['size'] = this.size;
-    data['width'] = this.width;
-    data['height'] = this.height;
-    data['url'] = this.url;
+    final data = <String, dynamic>{};
+    data['uuid'] = uuid;
+    data['type'] = type;
+    data['size'] = size;
+    data['width'] = width;
+    data['height'] = height;
+    data['url'] = url;
     return data;
   }
 }
 
-/// Voice message content
+/// 语音消息内容
 class SoundElem {
   /// ID
   String? uuid;
 
-  /// Original path
+  /// 原始路径
   String? soundPath;
 
-  /// URL address
+  /// URL地址
   String? sourceUrl;
 
-  /// Size
+  /// 大小
   int? dataSize;
 
-  /// Duration in seconds
+  /// 时长(秒)
   int? duration;
 
-  SoundElem({this.uuid, this.soundPath, this.sourceUrl, this.dataSize, this.duration});
+  SoundElem(
+      {this.uuid,
+      this.soundPath,
+      this.sourceUrl,
+      this.dataSize,
+      this.duration});
 
   SoundElem.fromJson(Map<String, dynamic> json) {
     uuid = json['uuid'];
@@ -420,52 +724,64 @@ class SoundElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['uuid'] = this.uuid;
-    data['soundPath'] = this.soundPath;
-    data['sourceUrl'] = this.sourceUrl;
-    data['dataSize'] = this.dataSize;
-    data['duration'] = this.duration;
+    final data = <String, dynamic>{};
+    data['uuid'] = uuid;
+    data['soundPath'] = soundPath;
+    data['sourceUrl'] = sourceUrl;
+    data['dataSize'] = dataSize;
+    data['duration'] = duration;
     return data;
   }
 }
 
-/// Video message content
+/// 视频消息内容
 class VideoElem {
-  /// Video path
+  /// 视频路径
   String? videoPath;
 
-  /// UUID
+  /// 唯一ID
   String? videoUUID;
 
-  /// URL address of the video
+  String? get uuid {
+    return videoUUID ?? "";
+  }
+
+  /// 视频URL地址
   String? videoUrl;
 
-  /// MIME type
+  String? get localVideoUrl {
+    return videoUrl;
+  }
+
+  /// MIME类型
   String? videoType;
 
-  /// Size
+  /// 大小
   int? videoSize;
 
-  /// Duration in seconds
+  /// 时长(秒)
   int? duration;
 
-  /// Snapshot path
+  /// 快照路径
   String? snapshotPath;
 
-  /// Snapshot UUID
+  /// 快照唯一ID
   String? snapshotUUID;
 
-  /// Snapshot size
+  /// 快照大小
   int? snapshotSize;
 
-  /// Snapshot URL address
+  /// 快照URL地址
   String? snapshotUrl;
 
-  /// Snapshot width
+  String? get localSnapshotUrl {
+    return snapshotUrl;
+  }
+
+  /// 快照宽度
   int? snapshotWidth;
 
-  /// Snapshot height
+  /// 快照高度
   int? snapshotHeight;
 
   VideoElem(
@@ -498,41 +814,41 @@ class VideoElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['videoPath'] = this.videoPath;
-    data['videoUUID'] = this.videoUUID;
-    data['videoUrl'] = this.videoUrl;
-    data['videoType'] = this.videoType;
-    data['videoSize'] = this.videoSize;
-    data['duration'] = this.duration;
-    data['snapshotPath'] = this.snapshotPath;
-    data['snapshotUUID'] = this.snapshotUUID;
-    data['snapshotSize'] = this.snapshotSize;
-    data['snapshotUrl'] = this.snapshotUrl;
-    data['snapshotWidth'] = this.snapshotWidth;
-    data['snapshotHeight'] = this.snapshotHeight;
+    final data = <String, dynamic>{};
+    data['videoPath'] = videoPath;
+    data['videoUUID'] = videoUUID;
+    data['videoUrl'] = videoUrl;
+    data['videoType'] = videoType;
+    data['videoSize'] = videoSize;
+    data['duration'] = duration;
+    data['snapshotPath'] = snapshotPath;
+    data['snapshotUUID'] = snapshotUUID;
+    data['snapshotSize'] = snapshotSize;
+    data['snapshotUrl'] = snapshotUrl;
+    data['snapshotWidth'] = snapshotWidth;
+    data['snapshotHeight'] = snapshotHeight;
     return data;
   }
 }
 
-/// File message content
+/// 文件消息内容
 class FileElem {
-  /// File path
+  /// 文件路径
   String? filePath;
 
-  /// UUID
+  /// 唯一ID
   String? uuid;
 
-  /// File URL address
+  /// 文件URL地址
   String? sourceUrl;
 
-  /// File name
+  /// 文件名
   String? fileName;
 
-  /// File size
+  /// 文件大小
   int? fileSize;
 
-  FileElem({this.filePath, this.uuid, this.sourceUrl, this.fileName, this.fileSize});
+  FileElem({filePath, uuid, sourceUrl, fileName, fileSize});
 
   FileElem.fromJson(Map<String, dynamic> json) {
     filePath = json['filePath'];
@@ -543,39 +859,39 @@ class FileElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['filePath'] = this.filePath;
-    data['uuid'] = this.uuid;
-    data['sourceUrl'] = this.sourceUrl;
-    data['fileName'] = this.fileName;
-    data['fileSize'] = this.fileSize;
+    final data = <String, dynamic>{};
+    data['filePath'] = filePath;
+    data['uuid'] = uuid;
+    data['sourceUrl'] = sourceUrl;
+    data['fileName'] = fileName;
+    data['fileSize'] = fileSize;
     return data;
   }
 }
 
-/// @ Message Content
+/// @消息内容
 class AtTextElem {
-  /// Message content
+  /// 消息内容
   String? text;
 
-  /// List of user IDs mentioned in the message
+  /// 消息中提及的用户ID列表
   List<String>? atUserList;
 
-  /// Whether it includes a mention of oneself
+  /// 是否包含对自己的提及
   bool? isAtSelf;
 
-  /// List of user IDs and their nicknames mentioned in the message, used to replace user IDs with nicknames in the message content
+  /// 消息中提及的用户ID和昵称列表，用于在消息内容中将用户ID替换为昵称
   List<AtUserInfo>? atUsersInfo;
 
-  /// Message that is being replied to, when replying to someone and mentioning others
+  /// 回复并@别人时，被回复的消息
   Message? quoteMessage;
 
   AtTextElem({
-    this.text,
-    this.atUserList,
-    this.isAtSelf,
-    this.atUsersInfo,
-    this.quoteMessage,
+    text,
+    atUserList,
+    isAtSelf,
+    atUsersInfo,
+    quoteMessage,
   });
 
   AtTextElem.fromJson(Map<String, dynamic> json) {
@@ -585,18 +901,22 @@ class AtTextElem {
     }
     isAtSelf = json['isAtSelf'];
     if (json['atUsersInfo'] is List) {
-      atUsersInfo = (json['atUsersInfo'] as List).map((e) => AtUserInfo.fromJson(e)).toList();
+      atUsersInfo = (json['atUsersInfo'] as List)
+          .map((e) => AtUserInfo.fromJson(e))
+          .toList();
     }
-    quoteMessage = null != json['quoteMessage'] ? Message.fromJson(json['quoteMessage']) : null;
+    quoteMessage = null != json['quoteMessage']
+        ? Message.fromJson(json['quoteMessage'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['text'] = this.text;
-    data['atUserList'] = this.atUserList;
-    data['isAtSelf'] = this.isAtSelf;
-    data['atUsersInfo'] = this.atUsersInfo?.map((e) => e.toJson()).toList();
-    data['quoteMessage'] = this.quoteMessage?.toJson();
+    final data = <String, dynamic>{};
+    data['text'] = text;
+    data['atUserList'] = atUserList;
+    data['isAtSelf'] = isAtSelf;
+    data['atUsersInfo'] = atUsersInfo?.map((e) => e.toJson()).toList();
+    data['quoteMessage'] = quoteMessage?.toJson();
     return data;
   }
 }
@@ -606,13 +926,13 @@ class LocationElem {
   /// Location description
   String? description;
 
-  /// Longitude
+  /// 经度
   double? longitude;
 
-  /// Latitude
+  /// 纬度
   double? latitude;
 
-  LocationElem({this.description, this.longitude, this.latitude});
+  LocationElem({description, longitude, latitude});
 
   LocationElem.fromJson(Map<String, dynamic> json) {
     description = json['description'];
@@ -630,17 +950,17 @@ class LocationElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['description'] = this.description;
-    data['longitude'] = this.longitude;
-    data['latitude'] = this.latitude;
+    final data = <String, dynamic>{};
+    data['description'] = description;
+    data['longitude'] = longitude;
+    data['latitude'] = latitude;
     return data;
   }
 }
 
 /// Custom Message
 class CustomElem {
-  /// Custom data
+  /// 自定义数据
   String? data;
 
   /// Extended content
@@ -649,7 +969,7 @@ class CustomElem {
   /// Description
   String? description;
 
-  CustomElem({this.data, this.extension, this.description});
+  CustomElem({data, extension, description});
 
   CustomElem.fromJson(Map<String, dynamic> json) {
     data = json['data'];
@@ -658,10 +978,10 @@ class CustomElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['data'] = this.data;
-    data['extension'] = this.extension;
-    data['description'] = this.description;
+    final data = <String, dynamic>{};
+    data['data'] = data;
+    data['extension'] = extension;
+    data['description'] = description;
     return data;
   }
 }
@@ -674,7 +994,7 @@ class QuoteElem {
   /// The message being replied to
   Message? quoteMessage;
 
-  QuoteElem({this.text, this.quoteMessage});
+  QuoteElem({text, quoteMessage});
 
   QuoteElem.fromJson(Map<String, dynamic> json) {
     text = json['text'];
@@ -684,16 +1004,16 @@ class QuoteElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['text'] = this.text;
-    data['quoteMessage'] = this.quoteMessage?.toJson();
+    final data = <String, dynamic>{};
+    data['text'] = text;
+    data['quoteMessage'] = quoteMessage?.toJson();
     return data;
   }
 }
 
 /// Merged Message Body
 class MergeElem {
-  /// Title
+  /// 标题
   String? title;
 
   /// Summary
@@ -702,7 +1022,7 @@ class MergeElem {
   /// List of specific messages to merge
   List<Message>? multiMessage;
 
-  MergeElem({this.title, this.abstractList, this.multiMessage});
+  MergeElem({title, abstractList, multiMessage});
 
   MergeElem.fromJson(Map<String, dynamic> json) {
     title = json['title'];
@@ -710,15 +1030,17 @@ class MergeElem {
       abstractList = json['abstractList'].cast<String>();
     }
     if (json['multiMessage'] is List) {
-      multiMessage = (json['multiMessage'] as List).map((e) => Message.fromJson(e)).toList();
+      multiMessage = (json['multiMessage'] as List)
+          .map((e) => Message.fromJson(e))
+          .toList();
     }
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['title'] = this.title;
-    data['abstractList'] = this.abstractList;
-    data['multiMessage'] = this.multiMessage?.map((e) => e.toJson()).toList();
+    final data = <String, dynamic>{};
+    data['title'] = title;
+    data['abstractList'] = abstractList;
+    data['multiMessage'] = multiMessage?.map((e) => e.toJson()).toList();
     return data;
   }
 }
@@ -731,7 +1053,7 @@ class NotificationElem {
   /// Default tips
   String? defaultTips;
 
-  NotificationElem({this.detail, this.defaultTips});
+  NotificationElem({detail, defaultTips});
 
   NotificationElem.fromJson(Map<String, dynamic> json) {
     detail = json['detail'];
@@ -739,9 +1061,9 @@ class NotificationElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['detail'] = this.detail;
-    data['defaultTips'] = this.defaultTips;
+    final data = <String, dynamic>{};
+    data['detail'] = detail;
+    data['defaultTips'] = defaultTips;
     return data;
   }
 }
@@ -754,7 +1076,7 @@ class FaceElem {
   /// Other emoticons, such as URL emoticons directly returning the URL
   String? data;
 
-  FaceElem({this.index, this.data});
+  FaceElem({index, data});
 
   FaceElem.fromJson(Map<String, dynamic> json) {
     index = json['index'];
@@ -762,9 +1084,9 @@ class FaceElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['index'] = this.index;
-    data['data'] = this.data;
+    final data = <String, dynamic>{};
+    data['index'] = index;
+    data['data'] = data;
     return data;
   }
 }
@@ -788,15 +1110,17 @@ class AttachedInfoElem {
   bool? notSenderNotificationPush;
 
   AttachedInfoElem({
-    this.groupHasReadInfo,
-    this.isPrivateChat,
-    this.hasReadTime,
-    this.burnDuration,
-    this.notSenderNotificationPush,
+    groupHasReadInfo,
+    isPrivateChat,
+    hasReadTime,
+    burnDuration,
+    notSenderNotificationPush,
   });
 
   AttachedInfoElem.fromJson(Map<String, dynamic> json) {
-    groupHasReadInfo = json['groupHasReadInfo'] == null ? null : GroupHasReadInfo.fromJson(json['groupHasReadInfo']);
+    groupHasReadInfo = json['groupHasReadInfo'] == null
+        ? null
+        : GroupHasReadInfo.fromJson(json['groupHasReadInfo']);
     isPrivateChat = json['isPrivateChat'];
     hasReadTime = json['hasReadTime'];
     burnDuration = json['burnDuration'];
@@ -804,12 +1128,12 @@ class AttachedInfoElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['groupHasReadInfo'] = this.groupHasReadInfo?.toJson();
-    data['isPrivateChat'] = this.isPrivateChat;
-    data['hasReadTime'] = this.hasReadTime;
-    data['burnDuration'] = this.burnDuration;
-    data['notSenderNotificationPush'] = this.notSenderNotificationPush;
+    final data = <String, dynamic>{};
+    data['groupHasReadInfo'] = groupHasReadInfo?.toJson();
+    data['isPrivateChat'] = isPrivateChat;
+    data['hasReadTime'] = hasReadTime;
+    data['burnDuration'] = burnDuration;
+    data['notSenderNotificationPush'] = notSenderNotificationPush;
     return data;
   }
 }
@@ -817,14 +1141,14 @@ class AttachedInfoElem {
 class TextElem {
   String? content;
 
-  TextElem({this.content});
+  TextElem({content});
 
   TextElem.fromJson(Map<String, dynamic> json) {
     content = json['content'];
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['content'] = content;
     return data;
   }
@@ -836,7 +1160,7 @@ class CardElem {
   String? faceURL;
   String? ex;
 
-  CardElem({this.userID, this.nickname, this.faceURL, this.ex});
+  CardElem({userID, nickname, faceURL, ex});
 
   CardElem.fromJson(Map<String, dynamic> json) {
     userID = json['userID'];
@@ -846,7 +1170,7 @@ class CardElem {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['userID'] = userID;
     data['nickname'] = nickname;
     data['faceURL'] = faceURL;
@@ -858,14 +1182,14 @@ class CardElem {
 class TypingElem {
   String? msgTips;
 
-  TypingElem({this.msgTips});
+  TypingElem({msgTips});
 
   TypingElem.fromJson(Map<String, dynamic> json) {
     msgTips = json['msgTips'];
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['msgTips'] = msgTips;
     return data;
   }
@@ -875,17 +1199,22 @@ class AdvancedTextElem {
   String? text;
   List<MessageEntity>? messageEntityList;
 
-  AdvancedTextElem({this.text, this.messageEntityList});
+  AdvancedTextElem({text, messageEntityList});
 
   AdvancedTextElem.fromJson(Map<String, dynamic> json) {
     text = json['text'];
-    messageEntityList = json['messageEntityList'] == null ? null : (json['messageEntityList'] as List).map((e) => MessageEntity.fromJson(e)).toList();
+    messageEntityList = json['messageEntityList'] == null
+        ? null
+        : (json['messageEntityList'] as List)
+            .map((e) => MessageEntity.fromJson(e))
+            .toList();
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['text'] = text;
-    data['messageEntityList'] = messageEntityList?.map((e) => e.toJson()).toList();
+    data['messageEntityList'] =
+        messageEntityList?.map((e) => e.toJson()).toList();
     return data;
   }
 }
@@ -897,7 +1226,7 @@ class MessageEntity {
   String? url;
   String? ex;
 
-  MessageEntity({this.type, this.offset, this.length, this.url, this.ex});
+  MessageEntity({type, offset, length, url, ex});
 
   MessageEntity.fromJson(Map<String, dynamic> json) {
     type = json['type'];
@@ -908,7 +1237,7 @@ class MessageEntity {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['type'] = type;
     data['offset'] = offset;
     data['length'] = length;
@@ -931,9 +1260,9 @@ class GroupHasReadInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['hasReadCount'] = this.hasReadCount;
-    data['unreadCount'] = this.unreadCount;
+    final data = <String, dynamic>{};
+    data['hasReadCount'] = hasReadCount;
+    data['unreadCount'] = unreadCount;
     return data;
   }
 }
@@ -961,7 +1290,14 @@ class ReadReceiptInfo {
   /// Conversation type [ConversationType]
   int? sessionType;
 
-  ReadReceiptInfo({this.userID, this.groupID, this.msgIDList, this.readTime, this.msgFrom, this.contentType, this.sessionType});
+  ReadReceiptInfo(
+      {userID,
+      groupID,
+      msgIDList,
+      readTime,
+      msgFrom,
+      contentType,
+      sessionType});
 
   ReadReceiptInfo.fromJson(Map<String, dynamic> json) {
     userID = json['uid'] ?? json['userID'];
@@ -976,13 +1312,13 @@ class ReadReceiptInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['msgIDList'] = this.msgIDList;
-    data['readTime'] = this.readTime;
-    data['msgFrom'] = this.msgFrom;
-    data['contentType'] = this.contentType;
-    data['sessionType'] = this.sessionType;
+    final data = <String, dynamic>{};
+    data['userID'] = userID;
+    data['msgIDList'] = msgIDList;
+    data['readTime'] = readTime;
+    data['msgFrom'] = msgFrom;
+    data['contentType'] = contentType;
+    data['sessionType'] = sessionType;
     return data;
   }
 }
@@ -1004,7 +1340,7 @@ class OfflinePushInfo {
   /// iOS-specific
   bool? iOSBadgeCount;
 
-  OfflinePushInfo({this.title, this.desc, this.ex, this.iOSPushSound, this.iOSBadgeCount});
+  OfflinePushInfo({title, desc, ex, iOSPushSound, iOSBadgeCount});
 
   OfflinePushInfo.fromJson(Map<String, dynamic> json) {
     title = json['title'];
@@ -1015,12 +1351,12 @@ class OfflinePushInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['title'] = this.title;
-    data['desc'] = this.desc;
-    data['ex'] = this.ex;
-    data['iOSPushSound'] = this.iOSPushSound;
-    data['iOSBadgeCount'] = this.iOSBadgeCount;
+    final data = <String, dynamic>{};
+    data['title'] = title;
+    data['desc'] = desc;
+    data['ex'] = ex;
+    data['iOSPushSound'] = iOSPushSound;
+    data['iOSBadgeCount'] = iOSBadgeCount;
     return data;
   }
 }
@@ -1033,7 +1369,7 @@ class AtUserInfo {
   /// User nickname who was @ mentioned
   String? groupNickname;
 
-  AtUserInfo({this.atUserID, this.groupNickname});
+  AtUserInfo({atUserID, groupNickname});
 
   AtUserInfo.fromJson(Map<String, dynamic> json) {
     atUserID = json['atUserID'];
@@ -1041,9 +1377,9 @@ class AtUserInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['atUserID'] = this.atUserID;
-    data['groupNickname'] = this.groupNickname;
+    final data = <String, dynamic>{};
+    data['atUserID'] = atUserID;
+    data['groupNickname'] = groupNickname;
     return data;
   }
 }
@@ -1078,15 +1414,15 @@ class RevokedInfo {
   int? sessionType;
 
   RevokedInfo({
-    this.revokerID,
-    this.revokerRole,
-    this.revokerNickname,
-    this.clientMsgID,
-    this.revokeTime,
-    this.sourceMessageSendTime,
-    this.sourceMessageSendID,
-    this.sourceMessageSenderNickname,
-    this.sessionType,
+    revokerID,
+    revokerRole,
+    revokerNickname,
+    clientMsgID,
+    revokeTime,
+    sourceMessageSendTime,
+    sourceMessageSendID,
+    sourceMessageSenderNickname,
+    sessionType,
   });
 
   RevokedInfo.fromJson(Map<String, dynamic> json) {
@@ -1102,16 +1438,16 @@ class RevokedInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['revokerID'] = this.revokerID;
-    data['revokerRole'] = this.revokerRole;
-    data['revokerNickname'] = this.revokerNickname;
-    data['clientMsgID'] = this.clientMsgID;
-    data['revokeTime'] = this.revokeTime;
-    data['sourceMessageSendTime'] = this.sourceMessageSendTime;
-    data['sourceMessageSendID'] = this.sourceMessageSendID;
-    data['sourceMessageSenderNickname'] = this.sourceMessageSenderNickname;
-    data['sessionType'] = this.sessionType;
+    final data = <String, dynamic>{};
+    data['revokerID'] = revokerID;
+    data['revokerRole'] = revokerRole;
+    data['revokerNickname'] = revokerNickname;
+    data['clientMsgID'] = clientMsgID;
+    data['revokeTime'] = revokeTime;
+    data['sourceMessageSendTime'] = sourceMessageSendTime;
+    data['sourceMessageSendID'] = sourceMessageSendID;
+    data['sourceMessageSenderNickname'] = sourceMessageSenderNickname;
+    data['sessionType'] = sessionType;
     return data;
   }
 }
@@ -1124,15 +1460,19 @@ class AdvancedMessage {
   int? lastMinSeq;
 
   AdvancedMessage({
-    this.messageList,
-    this.isEnd,
-    this.errCode,
-    this.errMsg,
-    this.lastMinSeq,
+    messageList,
+    isEnd,
+    errCode,
+    errMsg,
+    lastMinSeq,
   });
 
   AdvancedMessage.fromJson(Map<String, dynamic> json) {
-    messageList = json['messageList'] == null ? null : (json['messageList'] as List).map((e) => Message.fromJson(e)).toList();
+    messageList = json['messageList'] == null
+        ? null
+        : (json['messageList'] as List)
+            .map((e) => Message.fromJson(e))
+            .toList();
     isEnd = json['isEnd'];
     errCode = json['errCode'];
     errMsg = json['errMsg'];
@@ -1140,12 +1480,12 @@ class AdvancedMessage {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['messageList'] = this.messageList?.map((e) => e.toJson()).toList();
-    data['isEnd'] = this.isEnd;
-    data['errCode'] = this.errCode;
-    data['errMsg'] = this.errMsg;
-    data['lastMinSeq'] = this.lastMinSeq;
+    final data = <String, dynamic>{};
+    data['messageList'] = messageList?.map((e) => e.toJson()).toList();
+    data['isEnd'] = isEnd;
+    data['errCode'] = errCode;
+    data['errMsg'] = errMsg;
+    data['lastMinSeq'] = lastMinSeq;
     return data;
   }
 }
@@ -1158,11 +1498,11 @@ class RichMessageInfo {
   String? info;
 
   RichMessageInfo({
-    this.type,
-    this.offset,
-    this.length,
-    this.url,
-    this.info,
+    type,
+    offset,
+    length,
+    url,
+    info,
   });
 
   RichMessageInfo.fromJson(Map<String, dynamic> json) {
@@ -1174,12 +1514,12 @@ class RichMessageInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['type'] = this.type;
-    data['offset'] = this.offset;
-    data['length'] = this.length;
-    data['url'] = this.url;
-    data['info'] = this.info;
+    final data = <String, dynamic>{};
+    data['type'] = type;
+    data['offset'] = offset;
+    data['length'] = length;
+    data['url'] = url;
+    data['info'] = info;
     return data;
   }
 }
@@ -1188,7 +1528,7 @@ class UserExInfo {
   String? userID;
   String? ex;
 
-  UserExInfo({this.userID, this.ex});
+  UserExInfo({userID, ex});
 
   UserExInfo.fromJson(Map<String, dynamic> json) {
     userID = json['userID'];
@@ -1196,9 +1536,9 @@ class UserExInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['ex'] = this.ex;
+    final data = <String, dynamic>{};
+    data['userID'] = userID;
+    data['ex'] = ex;
     return data;
   }
 }

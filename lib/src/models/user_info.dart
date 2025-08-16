@@ -26,14 +26,14 @@ class UserInfo {
   int? appMangerLevel;
 
   UserInfo({
-    this.userID,
-    this.nickname,
-    this.faceURL,
-    this.appMangerLevel,
-    this.ex,
-    this.createTime,
-    this.remark,
-    this.globalRecvMsgOpt,
+    userID,
+    nickname,
+    faceURL,
+    appMangerLevel,
+    ex,
+    createTime,
+    remark,
+    globalRecvMsgOpt,
   });
 
   UserInfo.fromJson(Map<String, dynamic> json) {
@@ -48,15 +48,15 @@ class UserInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['appMangerLevel'] = this.appMangerLevel;
-    data['userID'] = this.userID;
-    data['nickname'] = this.nickname;
-    data['faceURL'] = this.faceURL;
-    data['ex'] = this.ex;
-    data['createTime'] = this.createTime;
-    data['remark'] = this.remark;
-    data['globalRecvMsgOpt'] = this.globalRecvMsgOpt;
+    final data = <String, dynamic>{};
+    data['appMangerLevel'] = appMangerLevel;
+    data['userID'] = userID;
+    data['nickname'] = nickname;
+    data['faceURL'] = faceURL;
+    data['ex'] = ex;
+    data['createTime'] = createTime;
+    data['remark'] = remark;
+    data['globalRecvMsgOpt'] = globalRecvMsgOpt;
     return data;
   }
 
@@ -68,7 +68,11 @@ class UserInfo {
   }
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is UserInfo && runtimeType == other.runtimeType && userID == other.userID;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UserInfo &&
+          runtimeType == other.runtimeType &&
+          userID == other.userID;
 
   @override
   int get hashCode => userID.hashCode;
@@ -93,11 +97,11 @@ class PublicUserInfo {
   String? ex;
 
   PublicUserInfo({
-    this.userID,
-    this.nickname,
-    this.faceURL,
-    this.appManagerLevel,
-    this.ex,
+    userID,
+    nickname,
+    faceURL,
+    appManagerLevel,
+    ex,
   });
 
   PublicUserInfo.fromJson(Map<String, dynamic> json) {
@@ -109,12 +113,12 @@ class PublicUserInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['nickname'] = this.nickname;
-    data['faceURL'] = this.faceURL;
-    data['appMangerLevel'] = this.appManagerLevel;
-    data['ex'] = this.ex;
+    final data = <String, dynamic>{};
+    data['userID'] = userID;
+    data['nickname'] = nickname;
+    data['faceURL'] = faceURL;
+    data['appMangerLevel'] = appManagerLevel;
+    data['ex'] = ex;
     return data;
   }
 }
@@ -151,16 +155,16 @@ class FriendInfo {
   String? operatorUserID;
 
   FriendInfo({
-    this.ownerUserID,
-    this.userID,
-    this.nickname,
-    this.faceURL,
-    this.friendUserID,
-    this.remark,
-    this.ex,
-    this.createTime,
-    this.addSource,
-    this.operatorUserID,
+    ownerUserID,
+    userID,
+    nickname,
+    faceURL,
+    friendUserID,
+    remark,
+    ex,
+    createTime,
+    addSource,
+    operatorUserID,
   });
 
   FriendInfo.fromJson(Map<String, dynamic> json) {
@@ -177,17 +181,17 @@ class FriendInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['ownerUserID'] = this.ownerUserID;
-    data['userID'] = this.userID;
-    data['remark'] = this.remark;
-    data['createTime'] = this.createTime;
-    data['addSource'] = this.addSource;
-    data['operatorUserID'] = this.operatorUserID;
-    data['nickname'] = this.nickname;
-    data['faceURL'] = this.faceURL;
-    data['friendUserID'] = this.friendUserID;
-    data['ex'] = this.ex;
+    final data = <String, dynamic>{};
+    data['ownerUserID'] = ownerUserID;
+    data['userID'] = userID;
+    data['remark'] = remark;
+    data['createTime'] = createTime;
+    data['addSource'] = addSource;
+    data['operatorUserID'] = operatorUserID;
+    data['nickname'] = nickname;
+    data['faceURL'] = faceURL;
+    data['friendUserID'] = friendUserID;
+    data['ex'] = ex;
     return data;
   }
 
@@ -231,16 +235,16 @@ class BlacklistInfo {
   String? ex;
 
   BlacklistInfo({
-    this.ownerUserID,
-    this.blockUserID,
-    this.userID,
-    this.nickname,
-    this.faceURL,
-    this.gender,
-    this.createTime,
-    this.addSource,
-    this.operatorUserID,
-    this.ex,
+    ownerUserID,
+    blockUserID,
+    userID,
+    nickname,
+    faceURL,
+    gender,
+    createTime,
+    addSource,
+    operatorUserID,
+    ex,
   });
 
   BlacklistInfo.fromJson(Map<String, dynamic> json) {
@@ -257,17 +261,17 @@ class BlacklistInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['ownerUserID'] = this.ownerUserID;
-    data['blockUserID'] = this.blockUserID;
-    data['userID'] = this.userID;
-    data['nickname'] = this.nickname;
-    data['faceURL'] = this.faceURL;
-    data['gender'] = this.gender;
-    data['createTime'] = this.createTime;
-    data['addSource'] = this.addSource;
-    data['operatorUserID'] = this.operatorUserID;
-    data['ex'] = this.ex;
+    final data = <String, dynamic>{};
+    data['ownerUserID'] = ownerUserID;
+    data['blockUserID'] = blockUserID;
+    data['userID'] = userID;
+    data['nickname'] = nickname;
+    data['faceURL'] = faceURL;
+    data['gender'] = gender;
+    data['createTime'] = createTime;
+    data['addSource'] = addSource;
+    data['operatorUserID'] = operatorUserID;
+    data['ex'] = ex;
     return data;
   }
 }
@@ -279,7 +283,7 @@ class FriendshipInfo {
   /// 1 represents a friend (and not in the blacklist)
   int? result;
 
-  FriendshipInfo({this.userID, this.result});
+  FriendshipInfo({userID, result});
 
   FriendshipInfo.fromJson(Map<String, dynamic> json) {
     userID = json['userID'];
@@ -287,9 +291,9 @@ class FriendshipInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['result'] = this.result;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userID'] = userID;
+    data['result'] = result;
     return data;
   }
 }
@@ -335,19 +339,19 @@ class FriendApplicationInfo {
   String? ex;
 
   FriendApplicationInfo(
-      {this.fromUserID,
-      this.fromNickname,
-      this.fromFaceURL,
-      this.toUserID,
-      this.toNickname,
-      this.toFaceURL,
-      this.handleResult,
-      this.reqMsg,
-      this.createTime,
-      this.handlerUserID,
-      this.handleMsg,
-      this.handleTime,
-      this.ex});
+      {fromUserID,
+      fromNickname,
+      fromFaceURL,
+      toUserID,
+      toNickname,
+      toFaceURL,
+      handleResult,
+      reqMsg,
+      createTime,
+      handlerUserID,
+      handleMsg,
+      handleTime,
+      ex});
 
   FriendApplicationInfo.fromJson(Map<String, dynamic> json) {
     fromUserID = json['fromUserID'];
@@ -366,20 +370,20 @@ class FriendApplicationInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['fromUserID'] = this.fromUserID;
-    data['fromNickname'] = this.fromNickname;
-    data['fromFaceURL'] = this.fromFaceURL;
-    data['toUserID'] = this.toUserID;
-    data['toNickname'] = this.toNickname;
-    data['toFaceURL'] = this.toFaceURL;
-    data['handleResult'] = this.handleResult;
-    data['reqMsg'] = this.reqMsg;
-    data['createTime'] = this.createTime;
-    data['handlerUserID'] = this.handlerUserID;
-    data['handleMsg'] = this.handleMsg;
-    data['handleTime'] = this.handleTime;
-    data['ex'] = this.ex;
+    final data = <String, dynamic>{};
+    data['fromUserID'] = fromUserID;
+    data['fromNickname'] = fromNickname;
+    data['fromFaceURL'] = fromFaceURL;
+    data['toUserID'] = toUserID;
+    data['toNickname'] = toNickname;
+    data['toFaceURL'] = toFaceURL;
+    data['handleResult'] = handleResult;
+    data['reqMsg'] = reqMsg;
+    data['createTime'] = createTime;
+    data['handlerUserID'] = handlerUserID;
+    data['handleMsg'] = handleMsg;
+    data['handleTime'] = handleTime;
+    data['ex'] = ex;
     return data;
   }
 
@@ -404,97 +408,24 @@ class UserStatusInfo {
   List<int>? platformIDs;
 
   UserStatusInfo({
-    this.userID,
-    this.status,
-    this.platformIDs,
+    userID,
+    status,
+    platformIDs,
   });
 
   UserStatusInfo.fromJson(Map<String, dynamic> json) {
     userID = json['userID'];
     status = json['status'];
-    platformIDs = json["platformIDs"] == null ? [] : List<int>.from(json["platformIDs"].map((x) => x));
+    platformIDs = json["platformIDs"] == null
+        ? []
+        : List<int>.from(json["platformIDs"].map((x) => x));
   }
 
   Map<String, dynamic> toJson() {
-    final data = Map<String, dynamic>();
-    data['userID'] = this.userID;
-    data['status'] = this.status;
+    final data = <String, dynamic>{};
+    data['userID'] = userID;
+    data['status'] = status;
     data['platformIDs'] = List<dynamic>.from(platformIDs!.map((x) => x));
     return data;
-  }
-}
-
-class GetFriendApplicationListAsRecipientReq {
-  final List<int> handleResults;
-  final int offset;
-  final int count;
-
-  GetFriendApplicationListAsRecipientReq({
-    this.handleResults = const [],
-    required this.offset,
-    required this.count,
-  });
-
-  GetFriendApplicationListAsRecipientReq.fromJson(Map<String, dynamic> json)
-      : handleResults = json['handleResults'] == null ? [] : List<int>.from(json['handleResults'].map((x) => x)),
-        offset = json['offset'],
-        count = json['count'];
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['handleResults'] = handleResults;
-    data['offset'] = offset;
-    data['count'] = count;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'GetFriendApplicationListAsRecipientReq{handleResults: $handleResults, offset: $offset, count: $count}';
-  }
-}
-
-class GetFriendApplicationListAsApplicantReq {
-  final int offset;
-  final int count;
-
-  GetFriendApplicationListAsApplicantReq({
-    required this.offset,
-    required this.count,
-  });
-
-  GetFriendApplicationListAsApplicantReq.fromJson(Map<String, dynamic> json)
-      : offset = json['offset'],
-        count = json['count'];
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['offset'] = offset;
-    data['count'] = count;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'GetFriendApplicationListAsApplicantReq{offset: $offset, count: $count}';
-  }
-}
-
-class GetFriendApplicationUnhandledCountReq {
-  final int time;
-
-  GetFriendApplicationUnhandledCountReq({this.time = 0});
-
-  GetFriendApplicationUnhandledCountReq.fromJson(Map<String, dynamic> json) : time = json['time'];
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['time'] = time;
-    return data;
-  }
-
-  @override
-  String toString() {
-    return 'GetSelfUnhandledApplyCountReq{time: $time}';
   }
 }

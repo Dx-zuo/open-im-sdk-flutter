@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_openim_sdk/flutter_openim_sdk.dart';
 
 class GroupManager {
-  MethodChannel _channel;
+  final MethodChannel _channel;
   late OnGroupListener listener;
 
   GroupManager(this._channel);
@@ -33,26 +33,30 @@ class GroupManager {
                 'reason': reason,
                 "operationID": Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupInviteResult.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => GroupInviteResult.fromJson(map)));
 
   /// Remove group members
   /// [groupID] Group ID
   /// [userIDList] List of user IDs
   /// [reason] Reason for removal
-  Future kickGroupMember({
+  Future<List<GroupInviteResult>> kickGroupMember({
     required String groupID,
     required List<String> userIDList,
     String? reason,
     String? operationID,
   }) =>
-      _channel.invokeMethod(
-          'kickGroupMember',
-          _buildParam({
-            'groupID': groupID,
-            'userIDList': userIDList,
-            'reason': reason,
-            "operationID": Utils.checkOperationID(operationID),
-          }));
+      _channel
+          .invokeMethod(
+              'kickGroupMember',
+              _buildParam({
+                'groupID': groupID,
+                'userIDList': userIDList,
+                'reason': reason,
+                "operationID": Utils.checkOperationID(operationID),
+              }))
+          .then((value) =>
+              Utils.toList(value, (map) => GroupInviteResult.fromJson(map)));
 
   /// Query group member information
   /// [groupID] Group ID
@@ -70,7 +74,8 @@ class GroupManager {
                 'userIDList': userIDList,
                 "operationID": Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
 
   /// Paginate and retrieve the group member list
   /// [groupID] Group ID
@@ -94,7 +99,8 @@ class GroupManager {
                 'count': count,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
 
   /// Paginate and retrieve the group member list as a map
   /// [groupID] Group ID
@@ -129,15 +135,18 @@ class GroupManager {
           }))
       .then((value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
 
-  Future<List<GroupInfo>> getJoinedGroupListPage({String? operationID, int offset = 0, int count = 40}) => _channel
-      .invokeMethod(
-          'getJoinedGroupListPage',
-          _buildParam({
-            'offset': offset,
-            'count': count,
-            'operationID': Utils.checkOperationID(operationID),
-          }))
-      .then((value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
+  Future<List<GroupInfo>> getJoinedGroupListPage(
+          {String? operationID, int offset = 0, int count = 40}) =>
+      _channel
+          .invokeMethod(
+              'getJoinedGroupListPage',
+              _buildParam({
+                'offset': offset,
+                'count': count,
+                'operationID': Utils.checkOperationID(operationID),
+              }))
+          .then(
+              (value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
 
   /// Query the list of joined groups
   Future<List<dynamic>> getJoinedGroupListMap({String? operationID}) => _channel
@@ -185,7 +194,8 @@ class GroupManager {
                 'ownerUserID': ownerUserID,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toObj(value, (map) => GroupInfo.fromJson(map)));
+          .then(
+              (value) => Utils.toObj(value, (map) => GroupInfo.fromJson(map)));
 
   /// Edit group information
   Future<dynamic> setGroupInfo(
@@ -211,12 +221,17 @@ class GroupManager {
                 'groupIDList': groupIDList,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
+          .then(
+              (value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
 
   /// Apply to join a group, requiring approval from an administrator or the group.
   /// [joinSource] 2: Invited, 3: Searched, 4: Using a QR code
   Future<dynamic> joinGroup(
-          {required String groupID, String? reason, String? operationID, int joinSource = 3, String? ex}) =>
+          {required String groupID,
+          String? reason,
+          String? operationID,
+          int joinSource = 3,
+          String? ex}) =>
       _channel.invokeMethod(
           'joinGroup',
           _buildParam({
@@ -256,41 +271,28 @@ class GroupManager {
           }));
 
   /// Handle group membership applications received as a group owner or administrator
-  Future<List<GroupApplicationInfo>> getGroupApplicationListAsRecipient({
-    GetGroupApplicationListAsRecipientReq? req,
-    String? operationID,
-  }) {
-    if (req != null && req.offset > 0) {
-      assert(req.count > 0, 'count must be greater than 0');
-    }
-    return _channel
-        .invokeMethod(
-            'getGroupApplicationListAsRecipient',
-            _buildParam({
-              'req': req?.toJson() ?? {},
-              "operationID": Utils.checkOperationID(operationID),
-            }))
-        .then((value) => Utils.toList(value, (map) => GroupApplicationInfo.fromJson(map)));
-  }
+  Future<List<GroupApplicationInfo>> getGroupApplicationListAsRecipient(
+          {String? operationID}) =>
+      _channel
+          .invokeMethod(
+              'getGroupApplicationListAsRecipient',
+              _buildParam({
+                'operationID': Utils.checkOperationID(operationID),
+              }))
+          .then((value) =>
+              Utils.toList(value, (map) => GroupApplicationInfo.fromJson(map)));
 
   /// Get the list of group membership applications sent by the user
-  Future<List<GroupApplicationInfo>> getGroupApplicationListAsApplicant({
-    GetGroupApplicationListAsApplicantReq? req,
-    String? operationID,
-  }) {
-    if (req != null && req.offset > 0) {
-      assert(req.count > 0, 'count must be greater than 0');
-    }
-
-    return _channel
-        .invokeMethod(
-            'getGroupApplicationListAsApplicant',
-            _buildParam({
-              'req': req?.toJson() ?? {},
-              "operationID": Utils.checkOperationID(operationID),
-            }))
-        .then((value) => Utils.toList(value, (map) => GroupApplicationInfo.fromJson(map)));
-  }
+  Future<List<GroupApplicationInfo>> getGroupApplicationListAsApplicant(
+          {String? operationID}) =>
+      _channel
+          .invokeMethod(
+              'getGroupApplicationListAsApplicant',
+              _buildParam({
+                'operationID': Utils.checkOperationID(operationID),
+              }))
+          .then((value) =>
+              Utils.toList(value, (map) => GroupApplicationInfo.fromJson(map)));
 
   /// Accept a group membership application as an administrator or group owner
   /// Note: Membership applications require approval from administrators or the group.
@@ -387,7 +389,8 @@ class GroupManager {
     String? groupNickname,
     String? operationID,
   }) {
-    final req = SetGroupMemberInfo(groupID: groupID, userID: userID, nickname: groupNickname);
+    final req = SetGroupMemberInfo(
+        groupID: groupID, userID: userID, nickname: groupNickname);
 
     return setGroupMemberInfo(groupMembersInfo: req, operationID: operationID);
   }
@@ -413,7 +416,8 @@ class GroupManager {
                 },
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
+          .then(
+              (value) => Utils.toList(value, (map) => GroupInfo.fromJson(map)));
 
   /// Set group member role
   /// [groupID] Group ID
@@ -426,7 +430,8 @@ class GroupManager {
     required int roleLevel,
     String? operationID,
   }) {
-    final req = SetGroupMemberInfo(groupID: groupID, userID: userID, roleLevel: roleLevel);
+    final req = SetGroupMemberInfo(
+        groupID: groupID, userID: userID, roleLevel: roleLevel);
 
     return setGroupMemberInfo(groupMembersInfo: req, operationID: operationID);
   }
@@ -453,7 +458,8 @@ class GroupManager {
                 'excludeUserIDList': filterUserIDList,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
 
   /// Set group verification for joining
   /// [groupID] Group ID
@@ -510,7 +516,8 @@ class GroupManager {
                 'groupID': groupID,
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
 
   /// Search for group members
   /// [groupID] Group ID
@@ -542,7 +549,8 @@ class GroupManager {
                 },
                 'operationID': Utils.checkOperationID(operationID),
               }))
-          .then((value) => Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
+          .then((value) =>
+              Utils.toList(value, (map) => GroupMembersInfo.fromJson(map)));
 
   /// Query a group
   /// [groupID] Group ID
